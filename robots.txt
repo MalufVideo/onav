@@ -1,5 +1,5 @@
 # On + Av - Produção Virtual e Painéis LED
-# https://onav.com.br
+# https://www.onav.com.br
 
 User-agent: *
 
@@ -13,6 +13,9 @@ Allow: /producao-virtual-xr
 Allow: /criacao-conteudo
 Allow: /consultoria-suporte
 Allow: /led/
+Allow: /tours/
+Allow: /blog
+Allow: /calculadora-lucro/
 Allow: /en/
 Allow: /en/virtual-production-xr
 Allow: /en/studio
@@ -32,6 +35,11 @@ Disallow: /node_modules/
 Disallow: /.git/
 Disallow: /quotes/
 Disallow: /supabase/
+Disallow: /modals/
+
+# Disallow conversion funnel utility pages
+Disallow: /obrigado
+Disallow: /escolher-data
 
 # Disallow private/template files
 Disallow: /auth.html
@@ -51,8 +59,5 @@ Disallow: /package-lock.json
 # Disallow API endpoints from indexing
 Disallow: /api/
 
-# Crawl-delay for polite crawling
-Crawl-delay: 1
-
 # Sitemap location
-Sitemap: https://onav.com.br/sitemap.xml
+Sitemap: https://www.onav.com.br/sitemap.xml

@@ -205,6 +205,22 @@ app.use(
   express.static(path.join(process.cwd(), "calculadora-lucro"), staticOptions),
 );
 
+// SEO files served explicitly - not covered by directory static mounts
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain");
+  res.sendFile(path.join(process.cwd(), "robots.txt"));
+});
+
+app.get("/sitemap.xml", (req, res) => {
+  res.type("application/xml");
+  res.sendFile(path.join(process.cwd(), "sitemap.xml"));
+});
+
+app.get("/BingSiteAuth.xml", (req, res) => {
+  res.type("application/xml");
+  res.sendFile(path.join(process.cwd(), "BingSiteAuth.xml"));
+});
+
 // Serve Pipeline React app static files (from public/pipeline after build)
 // Use process.cwd() for Vercel serverless compatibility
 const pipelinePath = path.join(process.cwd(), "public/pipeline");
@@ -339,6 +355,45 @@ app.get("/blog/in-camera-vfx-vs-pos-producao", (req, res) => {
   res.sendFile(
     path.join(process.cwd(), "blog", "in-camera-vfx-vs-pos-producao.html"),
   );
+});
+
+app.get("/blog/case-globo-olimpiadas-gema-awards", (req, res) => {
+  res.sendFile(
+    path.join(
+      process.cwd(),
+      "blog",
+      "case-globo-olimpiadas-gema-awards.html",
+    ),
+  );
+});
+
+app.get("/blog/guia-icvfx-brasil-produtoras", (req, res) => {
+  res.sendFile(
+    path.join(process.cwd(), "blog", "guia-icvfx-brasil-produtoras.html"),
+  );
+});
+
+app.get("/blog/led-wall-shows-eventos-ao-vivo", (req, res) => {
+  res.sendFile(
+    path.join(process.cwd(), "blog", "led-wall-shows-eventos-ao-vivo.html"),
+  );
+});
+
+app.get("/blog/projecao-mapeada-eventos-corporativos", (req, res) => {
+  res.sendFile(
+    path.join(
+      process.cwd(),
+      "blog",
+      "projecao-mapeada-eventos-corporativos.html",
+    ),
+  );
+});
+
+// Redirect legacy /blog/*.html URLs to clean slugs
+app.get("/blog/:slug.html", (req, res) => {
+  const target =
+    req.params.slug === "index" ? "/blog" : `/blog/${req.params.slug}`;
+  res.redirect(301, target);
 });
 
 // LED calculator clean URLs
